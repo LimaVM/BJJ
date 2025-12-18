@@ -19,6 +19,8 @@ services:
       - "443:443"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${TLS_CERT_PATH}:/certs/cert.pem:ro
+      - ${TLS_KEY_PATH}:/certs/key.pem:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:
