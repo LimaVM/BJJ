@@ -51,14 +51,15 @@ Se quiser rodar com SSL automático no domínio bjj.devlima.wtf:
 ### Opção rápida: Docker Compose com Caddy
 
 1. Certifique-se de ter Docker e Docker Compose instalados.
-2. Ajuste o e-mail em `Caddyfile` para receber notificações do Let's Encrypt.
-3. Construa e suba os containers (app na porta interna 3000, Caddy expõe 80/443):
+2. Copie `.env.example` para `.env` e ajuste `TLS_CERT_PATH` e `TLS_KEY_PATH` com os caminhos absolutos dos certificados gerados pelo Certbot (ex.: `/etc/letsencrypt/live/seu-dominio/fullchain.pem` e `/etc/letsencrypt/live/seu-dominio/privkey.pem`).
+3. Ajuste o e-mail em `Caddyfile` para receber notificações do Let's Encrypt.
+4. Construa e suba os containers (app na porta interna 3000, Caddy expõe 80/443):
 
 ```bash
 docker compose up -d --build
 ```
 
-O Caddy obtém o certificado SSL automaticamente para `bjj.devlima.wtf` e faz proxy para o container `web`.
+O Caddy usa os certificados apontados em `.env` para servir `bjj.devlima.wtf` e faz proxy para o container `web`.
 
 ### 1. Instalar Caddy
 

@@ -5,16 +5,13 @@ ENV NODE_ENV=production
 
 WORKDIR /app
 
-# Enable pnpm via corepack
-RUN corepack enable
-
-# Install dependencies
-COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile
+# Install dependencies with npm
+COPY package.json package-lock.json ./
+RUN npm ci
 
 # Build application
 COPY . .
-RUN pnpm run build
+RUN npm run build
 
 # Production image using Next.js standalone output
 FROM node:22-bookworm-slim AS runner
