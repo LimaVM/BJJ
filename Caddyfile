@@ -1,0 +1,8 @@
+{
+  # Optional: provide an email for Let's Encrypt notifications
+  email you@example.com
+}
+
+bjj.devlima.wtf {
+  reverse_proxy web:3000
+}
